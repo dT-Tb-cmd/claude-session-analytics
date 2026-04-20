@@ -161,6 +161,97 @@ st.markdown(
 
       /* ---- dataframe polish ---- */
       [data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
+
+      /* =================================================================
+         Ported aesthetic pack — ambient layers + typography + themes
+         ================================================================= */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Space+Grotesk:wght@300..700&display=swap');
+
+      :root {
+        --step-4: clamp(2.2rem, 1.6rem + 3.2vw, 3.6rem);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --cyan: #22d3ee; --purple: #a78bfa; --green: #34d399; --amber: #fbbf24;
+      }
+      .csa-title {
+        font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif !important;
+        letter-spacing: -0.02em;
+      }
+      .stApp { background-attachment: fixed; }
+      .stApp, body {
+        font-feature-settings: "liga" 1, "kern" 1;
+        font-optical-sizing: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Ambient layers */
+      .va-aurora { position: fixed; inset: 0; pointer-events: none; z-index: -2; overflow: hidden; }
+      .va-aurora::before, .va-aurora::after { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(100px); opacity: 0.22; }
+      @keyframes aurora-a { 0%{transform:translate(-20%,-20%) rotate(0)} 50%{transform:translate(40%,30%) rotate(180deg)} 100%{transform:translate(-20%,-20%) rotate(360deg)} }
+      @keyframes aurora-b { 0%{transform:translate(90%,60%) rotate(0)} 50%{transform:translate(-10%,-30%) rotate(-180deg)} 100%{transform:translate(90%,60%) rotate(-360deg)} }
+      .va-aurora::before { background: radial-gradient(circle, var(--cyan), transparent 60%); top: -20%; left: -20%; animation: aurora-a 36s ease-in-out infinite; }
+      .va-aurora::after  { background: radial-gradient(circle, var(--purple), transparent 60%); bottom: -20%; right: -20%; animation: aurora-b 42s ease-in-out infinite; }
+
+      .va-dust { position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        background-image:
+          radial-gradient(2px 2px at 10% 90%, rgba(34,211,238,0.25), transparent 70%),
+          radial-gradient(1.5px 1.5px at 30% 80%, rgba(167,139,250,0.25), transparent 70%),
+          radial-gradient(1.5px 1.5px at 50% 95%, rgba(52,211,153,0.22), transparent 70%),
+          radial-gradient(2px 2px at 70% 85%, rgba(251,191,36,0.2), transparent 70%),
+          radial-gradient(1.5px 1.5px at 90% 90%, rgba(255,255,255,0.3), transparent 70%);
+        animation: dust-drift 28s linear infinite; }
+      @keyframes dust-drift { 0%{background-position:0 0} 100%{background-position:0 -1000px} }
+
+      .va-grain { position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.06; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='3' seed='1'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+        background-size: 200px 200px; }
+      .va-blueprint { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.035;
+        background-image: linear-gradient(rgba(34,211,238,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.7) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%); }
+      .va-mesh-lux { position: fixed; inset: 0; pointer-events: none; z-index: -3;
+        background: conic-gradient(from 120deg at 30% 40%, transparent 0%, rgba(34,211,238,0.04) 30%, transparent 60%), conic-gradient(from 280deg at 70% 60%, transparent 0%, rgba(167,139,250,0.04) 30%, transparent 60%);
+        animation: mesh-rotate 120s linear infinite; }
+      @keyframes mesh-rotate { to { transform: rotate(360deg); } }
+      .va-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%); }
+      .va-orbit { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+      .va-orbit .orb { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); filter: blur(1px); opacity: 0.35; }
+      @keyframes orbit-a { from{transform:translate(0,0)} 25%{transform:translate(60vw,10vh)} 50%{transform:translate(80vw,40vh)} 75%{transform:translate(10vw,30vh)} to{transform:translate(0,0)} }
+      @keyframes orbit-b { from{transform:translate(80vw,0)} 33%{transform:translate(10vw,25vh)} 66%{transform:translate(50vw,50vh)} to{transform:translate(80vw,0)} }
+      .va-orbit .o1 { top: 10%; left: 5%; animation: orbit-a 22s linear infinite; }
+      .va-orbit .o2 { top: 30%; left: 80%; animation: orbit-b 28s linear infinite; background: var(--purple); }
+      .va-orbit .o3 { top: 60%; left: 20%; animation: orbit-a 35s linear infinite reverse; background: var(--green); }
+      .va-orbit .o4 { top: 5%; left: 60%; animation: orbit-b 40s linear infinite; background: var(--amber); }
+
+      /* Split-letter title reveal */
+      @keyframes tl-char-in { 0%{opacity:0;transform:translateY(28px) rotateX(-35deg);filter:blur(6px)} 100%{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)} }
+      .tl-char { display: inline-block; animation: tl-char-in 0.75s cubic-bezier(0.22,1,0.36,1) both; animation-delay: calc(var(--i,0) * 0.04s + 0.15s); transform-origin: 50% 70%; }
+      .tl-space { width: 0.28em; }
+
+      /* Skip link + focus rings */
+      .skip-link { position: absolute; top: -40px; left: 16px; background: var(--cyan); color: #0a0f1c; padding: 10px 18px; border-radius: 6px; font-weight: 700; text-decoration: none; z-index: 1000; transition: top 0.25s var(--ease-out); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .skip-link:focus { top: 16px; }
+      *:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px #0a0f1c, 0 0 0 4px var(--cyan), 0 0 16px rgba(34,211,238,0.4); border-radius: 4px; }
+
+      /* Status bar */
+      .va-status { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; height: 28px; background: rgba(11,19,39,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 1.5rem; padding: 0 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748b; letter-spacing: 0.12em; text-transform: uppercase; }
+      .va-status .live::before { content: "●"; color: var(--green); margin-right: 4px; animation: livepulse 1.8s ease-in-out infinite; }
+      @keyframes livepulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+      /* FAB */
+      .va-fab { position: fixed; bottom: 50px; right: 32px; z-index: 45; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--purple)); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(34,211,238,0.35); cursor: pointer; transition: all 0.3s var(--ease-spring); text-decoration: none; color: #0a0f1c; font-weight: 700; font-size: 18px; }
+      .va-fab:hover { transform: scale(1.1) rotate(-90deg); box-shadow: 0 16px 40px rgba(34,211,238,0.55); }
+
+      /* Ambient breathing on hero cards */
+      @keyframes ambient-breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.005)} }
+      .hero-stat:not(:hover) { animation: ambient-breathe 6s ease-in-out infinite; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -281,12 +372,44 @@ def load(path_strs: tuple[str, ...]) -> pd.DataFrame:
 
 
 # ======================================================================
+# Ambient layers (fixed-position aurora, dust, mesh, grain, orbital)
+# ======================================================================
+st.markdown(
+    '<a href="#top" class="skip-link">Skip to content</a>'
+    '<div class="va-aurora" aria-hidden="true"></div>'
+    '<div class="va-dust" aria-hidden="true"></div>'
+    '<div class="va-blueprint" aria-hidden="true"></div>'
+    '<div class="va-mesh-lux" aria-hidden="true"></div>'
+    '<div class="va-vignette" aria-hidden="true"></div>'
+    '<div class="va-grain" aria-hidden="true"></div>'
+    '<div class="va-orbit" aria-hidden="true">'
+    '  <span class="orb o1"></span><span class="orb o2"></span>'
+    '  <span class="orb o3"></span><span class="orb o4"></span>'
+    '</div>',
+    unsafe_allow_html=True,
+)
+
+
+def _split_letters(text: str, offset: int = 0) -> str:
+    """Return HTML spans for per-character staggered animation."""
+    parts = []
+    for i, c in enumerate(text):
+        idx = i + offset
+        if c == " ":
+            parts.append(f'<span class="tl-char tl-space" style="--i: {idx}">&nbsp;</span>')
+        else:
+            parts.append(f'<span class="tl-char" style="--i: {idx}">{c}</span>')
+    return "".join(parts)
+
+
+# ======================================================================
 # Header
 # ======================================================================
-st.markdown('<div class="fade-in fade-in-1">', unsafe_allow_html=True)
+st.markdown('<div id="top" class="fade-in fade-in-1">', unsafe_allow_html=True)
 st.markdown('<div class="csa-eyebrow">dT-Tb-cmd · v1 · Claude-Code</div>', unsafe_allow_html=True)
 st.markdown(
-    '<h1 class="csa-title">Claude-Code <span class="grad">Session Analytics</span></h1>',
+    f'<h1 class="csa-title">{_split_letters("Claude-Code")} '
+    f'<span class="grad">{_split_letters("Session Analytics", offset=12)}</span></h1>',
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -500,5 +623,18 @@ st.markdown(
     'aggregate-only parser · no prompt content or file paths retained</div>'
     '<div>Data source: ' + mode.lower() + ' · ' + str(len(paths)) + ' files</div>'
     '</div>',
+    unsafe_allow_html=True,
+)
+
+# Status bar + FAB (bottom-of-viewport UI)
+st.markdown(
+    '<div class="va-status" aria-hidden="true">'
+    f'  <span class="live">parser online</span>'
+    f'  <span>{len(df):,} events</span>'
+    f'  <span>{int(df["sessionId"].nunique()) if "sessionId" in df.columns else 0} sessions</span>'
+    '  <span style="color:#22d3ee;">read-only · local parse</span>'
+    '  <span style="margin-left:auto;">dT-Tb-cmd</span>'
+    '</div>'
+    '<a href="#top" class="va-fab" title="Back to top" aria-label="Back to top">↑</a>',
     unsafe_allow_html=True,
 )
