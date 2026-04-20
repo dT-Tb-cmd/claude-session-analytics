@@ -23,6 +23,7 @@ from metrics import (
 from sankey import to_plotly_sankey, tool_transitions
 
 SAMPLE_DIR = Path(__file__).resolve().parents[1] / "sample_data"
+REAL_LOGS_DIR = Path.home() / ".claude" / "projects"
 
 st.set_page_config(
     page_title="Claude-Code Session Analytics — dT-Tb-cmd",
@@ -205,14 +206,36 @@ st.sidebar.markdown(
     'letter-spacing:0.22em; font-weight:700; margin-bottom:0.5rem;">Data source</div>',
     unsafe_allow_html=True,
 )
+# Detect local-run so "Real logs" only appears when the user actually has logs
+has_real_logs = REAL_LOGS_DIR.exists() and any(REAL_LOGS_DIR.rglob("*.jsonl"))
+mode_options = ["Sample data", "Upload your own"]
+if has_real_logs:
+    mode_options.insert(0, "Real logs (local)")
+
+default_idx = 0  # "Real logs" first if available, else "Sample data"
 mode = st.sidebar.radio(
     "Mode",
-    ["Sample data", "Upload your own"],
+    mode_options,
+    index=default_idx,
     label_visibility="collapsed",
 )
 
 paths: list[Path] = []
-if mode == "Sample data":
+if mode == "Real logs (local)":
+    paths = sorted(REAL_LOGS_DIR.rglob("*.jsonl"))
+    # Skip the massive outlier (>100 MB) by default — can be toggled in sidebar
+    skip_large = st.sidebar.checkbox("Skip files > 100 MB", value=True)
+    if skip_large:
+        paths = [p for p in paths if p.stat().st_size <= 100 * 1024 * 1024]
+    st.sidebar.caption(
+        f"✔ Loaded {len(paths)} real session file(s) from "
+        f"`~/.claude/projects/`"
+    )
+    st.sidebar.caption(
+        "**Local run — your data never leaves this machine.** "
+        "The parser drops prompt content at ingest."
+    )
+elif mode == "Sample data":
     paths = sorted(SAMPLE_DIR.glob("*.jsonl"))
     st.sidebar.caption(f"✔ Loaded {len(paths)} synthetic sessions")
     st.sidebar.caption(
